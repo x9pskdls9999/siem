@@ -1,0 +1,15 @@
+[Unit]
+Description=SOON SIEM Firewall Collector
+
+[Service]
+Type=oneshot
+RuntimeDirectory=soon-siem-nft
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755
+UMask=0022
+ExecStart=/usr/bin/sh -c '/usr/bin/nft list tables > /run/soon-siem-nft/tables.tmp && /usr/bin/mv /run/soon-siem-nft/tables.tmp /run/soon-siem-nft/tables.txt'
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+CapabilityBoundingSet=CAP_NET_ADMIN

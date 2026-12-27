@@ -1,0 +1,17 @@
+id = "soon/siem"
+name = "SOON Security Center"
+description = "Personal security monitoring"
+author = "soon"
+version = "2.0.0"
+plugin_api = 63
+
+[[widget]]
+id = "status"
+entry = "status.luau"
+
+[[panel]]
+id = "dashboard"
+entry = "panel.luau"
+width = 460
+height = 620
+placement = "attached"

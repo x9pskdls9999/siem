@@ -1,0 +1,11 @@
+[Unit]
+Description=SOON SIEM Firewall Auto Update
+
+[Timer]
+OnActiveSec=2s
+OnUnitActiveSec=10s
+AccuracySec=1s
+Unit=soon-siem-nft.service
+
+[Install]
+WantedBy=timers.target

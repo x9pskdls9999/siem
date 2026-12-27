@@ -1,0 +1,15 @@
+[Unit]
+Description=Soon SIEM V4 local analytics
+Wants=soon-siem-v3.service
+After=soon-siem-v3.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I -u %h/.local/share/soon-siem-v4/soon-siem-v4.py serve
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+Nice=8
+
+[Install]
+WantedBy=default.target
